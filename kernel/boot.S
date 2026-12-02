@@ -9,12 +9,11 @@ boot:
     la t0, __bss
     la t1, __bss_end
 .Lboot_clear_bss:
-    bgeu t0, t1, .Lboot_halt
+    bgeu t0, t1, .Lboot_main
     sd zero, 0(t0)
     addi t0, t0, 8
     j .Lboot_clear_bss
 
-.Lboot_halt:
-    wfi
-    j .Lboot_halt
+.Lboot_main:
+    j kernel_main
     

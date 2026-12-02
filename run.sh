@@ -3,10 +3,10 @@ set -xue
 
 QEMU=qemu-system-riscv64
 CC=clang
-ASFLAGS="--target=riscv64-unknown-elf -march=rv64ima_zicsr -mabi=lp64 -g -nostdlib -ffreestanding -fuse-ld=lld"
+ASFLAGS="--target=riscv64-unknown-elf -march=rv64ima_zicsr -mabi=lp64 -g -nostdlib -ffreestanding -fuse-ld=lld -Iinclude"
 
 $CC $ASFLAGS -Wl,-Tkernel.ld -Wl,-Map=kernel.map -o kernel.elf \
-    kernel/boot.S
+    kernel/boot.S kernel/sbi.S kernel/main.S
 
 QEMU_DEBUG=()
 if [[ "${1:-}" == debug ]]; then
